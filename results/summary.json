@@ -1,0 +1,146 @@
+{
+  "suite": "80d1e2f415bce830",
+  "local": {
+    "cells": [
+      {
+        "model": "ollama:llama3.2:latest",
+        "harness": "000000",
+        "n": 36,
+        "successes": 5,
+        "rate": 0.1388888888888889,
+        "lo": 0.06081814970651184,
+        "hi": 0.2865953052710121,
+        "mean_steps": 3.6666666666666665,
+        "mean_tokens": 2378.0833333333335,
+        "step_limit": 2,
+        "tokens_per_success": 17122.2,
+        "steps_per_success": 26.4,
+        "overflow": 0,
+        "invalid_rate": 0.022727272727272728,
+        "refused_rate": 0.07575757575757576,
+        "notes_used": 0
+      },
+      {
+        "model": "ollama:llama3.2:latest",
+        "harness": "000011",
+        "n": 10,
+        "successes": 2,
+        "rate": 0.2,
+        "lo": 0.05668215093776685,
+        "hi": 0.5098375308778678,
+        "mean_steps": 7.8,
+        "mean_tokens": 7411.2,
+        "step_limit": 4,
+        "tokens_per_success": 37056.0,
+        "steps_per_success": 39.0,
+        "overflow": 0,
+        "invalid_rate": 0.0,
+        "refused_rate": 0.02564102564102564,
+        "notes_used": 2
+      },
+      {
+        "model": "ollama:llama3.2:latest",
+        "harness": "111111",
+        "n": 36,
+        "successes": 10,
+        "rate": 0.2777777777777778,
+        "lo": 0.1584833786805556,
+        "hi": 0.439924901305613,
+        "mean_steps": 9.222222222222221,
+        "mean_tokens": 11587.416666666666,
+        "step_limit": 23,
+        "tokens_per_success": 41714.7,
+        "steps_per_success": 33.2,
+        "overflow": 0,
+        "invalid_rate": 0.18072289156626506,
+        "refused_rate": 0.0,
+        "notes_used": 3
+      }
+    ],
+    "effects": [
+      {
+        "model": "ollama:llama3.2:latest",
+        "factor": "prompt",
+        "n_tasks": 0,
+        "effect": 0.0,
+        "lo": 0.0,
+        "hi": 0.0,
+        "aliases": "actions x context, plan x memory"
+      },
+      {
+        "model": "ollama:llama3.2:latest",
+        "factor": "actions",
+        "n_tasks": 0,
+        "effect": 0.0,
+        "lo": 0.0,
+        "hi": 0.0,
+        "aliases": "prompt x context, plan x meter"
+      },
+      {
+        "model": "ollama:llama3.2:latest",
+        "factor": "plan",
+        "n_tasks": 0,
+        "effect": 0.0,
+        "lo": 0.0,
+        "hi": 0.0,
+        "aliases": "prompt x memory, actions x meter"
+      },
+      {
+        "model": "ollama:llama3.2:latest",
+        "factor": "context",
+        "n_tasks": 0,
+        "effect": 0.0,
+        "lo": 0.0,
+        "hi": 0.0,
+        "aliases": "prompt x actions, memory x meter"
+      },
+      {
+        "model": "ollama:llama3.2:latest",
+        "factor": "memory",
+        "n_tasks": 0,
+        "effect": 0.0,
+        "lo": 0.0,
+        "hi": 0.0,
+        "aliases": "prompt x plan, context x meter"
+      },
+      {
+        "model": "ollama:llama3.2:latest",
+        "factor": "meter",
+        "n_tasks": 0,
+        "effect": 0.0,
+        "lo": 0.0,
+        "hi": 0.0,
+        "aliases": "actions x plan, context x memory"
+      }
+    ],
+    "paired": [
+      {
+        "model": "ollama:llama3.2:latest",
+        "a": "000000",
+        "b": "111111",
+        "n_tasks": 36,
+        "diff": 0.1388888888888889,
+        "lo": -0.027777777777777776,
+        "hi": 0.3055555555555556,
+        "b_only": 8,
+        "a_only": 3
+      },
+      {
+        "model": "ollama:llama3.2:latest",
+        "a": "000000",
+        "b": "000011",
+        "n_tasks": 10,
+        "diff": 0.0,
+        "lo": 0.0,
+        "hi": 0.0,
+        "b_only": 0,
+        "a_only": 0
+      }
+    ]
+  },
+  "colab": {
+    "cells": [],
+    "effects": [],
+    "paired": []
+  }
+}

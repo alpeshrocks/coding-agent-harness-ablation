@@ -1,0 +1,27 @@
+# Heavy-queue jobs of this build (copied from the shared queue log)
+
+2026-12-25 20:15:57	medium	wait=0s	run=1s	exit=0	uv sync --extra mlx
+2026-12-25 20:30:59	heavy	wait=511s	run=481s	exit=124	uv run python scripts/probe.py --model llama3.2:latest --scratch <scratch>
+2026-12-25 20:57:59	heavy	wait=982s	run=348s	exit=0	uv run hbench run --model ollama:llama3.2:latest --workers 1 --max-seconds 330 --harness 000000,111111,000011 --scratch <scratch>
+2026-12-25 22:52:52	heavy	wait=2044s	run=371s	exit=0	uv run hbench run --model ollama:llama3.2:latest --workers 1 --max-seconds 340 --harness 000000,111111 --scratch <scratch>
+2026-12-26 00:09:01	heavy	wait=4195s	run=374s	exit=0	uv run hbench run --model ollama:llama3.2:latest --workers 1 --max-seconds 340 --harness 000000,111111 --scratch <scratch>
+2026-12-26 03:19:06	heavy	wait=51s	run=343s	exit=0	uv run hbench run --model ollama:llama3.2:latest --workers 1 --max-seconds 320 --harness 000000,111111 --scratch <scratch>
+2026-12-26 03:25:00	heavy	wait=9s	run=345s	exit=0	uv run hbench run --model ollama:llama3.2:latest --workers 1 --max-seconds 320 --harness 000000,111111 --scratch <scratch>
+2026-12-26 03:30:33	heavy	wait=0s	run=332s	exit=0	uv run hbench run --model ollama:llama3.2:latest --workers 1 --max-seconds 320 --harness 000000,111111 --scratch <scratch>
+2026-12-26 03:35:39	heavy	wait=0s	run=307s	exit=0	uv run hbench run --model ollama:llama3.2:latest --workers 1 --max-seconds 320 --harness 000000,111111 --scratch <scratch>
+2026-12-26 03:41:18	heavy	wait=0s	run=308s	exit=0	uv run hbench run --model ollama:llama3.2:latest --workers 1 --max-seconds 290 --harness 000011 --scratch <scratch>
+2026-12-26 03:44:17	heavy	wait=0s	run=90s	exit=0	uv run hbench run --model ollama:llama3.2:latest --workers 1 --max-seconds 240 --harness 000000 --tasks L04,L08,L11 --scratch <scratch>
+
+Heavy lane total: 3299 s (55.0 min) of the 60-minute budget.
+
+# Chunk summaries printed by scripts/run_study.py
+
+chunk 1: {'ran': 8, 'left': 100, 'seconds': 347}
+chunk 1: {'ran': 8, 'left': 58, 'seconds': 370}
+chunk 2: {'ran': 10, 'left': 48, 'seconds': 373}
+chunk 1: {'ran': 15, 'left': 35, 'seconds': 342}
+chunk 2: {'ran': 11, 'left': 24, 'seconds': 344}
+chunk 3: {'ran': 12, 'left': 12, 'seconds': 331}
+chunk 4: {'ran': 12, 'left': 0, 'seconds': 306}
+chunk 1: {'ran': 8, 'left': 26, 'seconds': 307}
+chunk 1: {'ran': 3, 'left': 0, 'seconds': 89}

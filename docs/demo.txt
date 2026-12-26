@@ -1,0 +1,63 @@
+$ make demo
+== S01 with bash-only minimal (baseline)
+[assistant] ```bash
+   grep -c ' ERROR ' app.log > answer.txt
+   ```
+[observation] exit code 0
+   (no output)
+[assistant] DONE
+-> success=True (ok); end=done; steps=2; calls=2; words in prompts=121
+
+== S04 with Freehand-style: bash, notes, meter
+[assistant] ```bash
+   echo 'S04: sum amount column' > NOTES.md
+   ```
+[observation] exit code 0
+   (no output)
+[assistant] ```bash
+   tail -n +2 sales.csv | cut -d, -f3 | awk '{s+=$1} END {print s}' > answer.txt
+   ```
+[observation] exit code 0
+   (no output)
+[assistant] DONE
+-> success=True (ok); end=done; steps=3; calls=3; words in prompts=423
+
+== S04 with typed tools
+[assistant] ```json
+   {"tool": "read_file", "args": {"path": "sales.csv", "end": 3}}
+   ```
+[observation] sales.csv has 41 lines
+   1: id,region,amount
+   2: order-0,east,259
+   3: order-1,east,35
+[assistant] ```json
+   {"tool": "write_file", "args": {"path": "sum.py", "content": "import csv\nrows = csv.DictReader(open('sales.csv'))\nopen('answer.txt', 'w').write(str(sum(int(r['amount']) for r in rows)))\n"}}
+   ```
+[observation] wrote 124 characters to sum.py
+[assistant] ```json
+   {"tool": "run_python", "args": {"path": "sum.py"}}
+   ```
+[observation] exit code 0
+   (no output)
+[assistant] ```json
+   {"tool": "finish", "args": {}}
+   ```
+-> success=True (ok); end=done; steps=4; calls=4; words in prompts=625
+
+== S01 with a wrong answer (the verifier rejects it)
+[assistant] ```bash
+   echo 7 > answer.txt
+   ```
+[observation] exit code 0
+   (no output)
+[assistant] DONE
+-> success=False (answer.txt has '7', expected '49'); end=done; steps=2; calls=2; words in prompts=117
+
+== Recorded real episode: ollama:llama3.2:latest, harness 000000, S04
+[assistant] ```bash
+   awk '{sum+=$3} END {print sum}' sales.csv > answer.txt
+   ```
+   
+   DONE
+[observation] exit code 0
+   (no output)
